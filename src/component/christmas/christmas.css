@@ -1,0 +1,80 @@
+/* ===== Christmas Theme ===== */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Santa cap on logo */
+.brand-logo-mark-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.santa-cap {
+  position: absolute;
+  top: -17px;
+  left: -8px;
+  width: 42px;
+  height: 34px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Festive header accents */
+.header-utility-row {
+  background: linear-gradient(90deg, #7a1212 0%, #b71c1c 50%, #14532d 100%) !important;
+}
+
+.modern-navbar {
+  border-bottom: 2px solid transparent !important;
+  border-image: repeating-linear-gradient(90deg, #c62828 0 24px, #ffffff 24px 32px, #2e7d32 32px 56px, #ffffff 56px 64px) 1 !important;
+}
+
+.nav-offer-badge {
+  background: #c62828 !important;
+}
+
+/* Festive hero tint with frosty edge */
+.pro-hero {
+  background: linear-gradient(180deg, #f7fbff 0%, #eef4f8 55%, #f6efe4 100%) !important;
+  position: relative;
+}
+
+.pro-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 0, #fff 9px, transparent 10px) 0 0 / 28px 14px repeat-x;
+  pointer-events: none;
+}
+
+.pro-btn--dark {
+  background: #b71c1c !important;
+  box-shadow: 0 8px 22px rgba(183, 28, 28, 0.28) !important;
+}
+
+.pro-btn--dark:hover {
+  background: #8e1414 !important;
+}
+
+.pro-hero h1 em {
+  color: #b71c1c !important;
+}
+
+@media (max-width: 768px) {
+  .santa-cap { width: 30px; height: 27px; top: -12px; left: -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-cap { animation: none; }
+}

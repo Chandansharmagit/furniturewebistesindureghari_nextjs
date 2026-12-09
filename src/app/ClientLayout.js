@@ -16,6 +16,16 @@ const Navbar = dynamic(() => import("../component/navbar/Navbar"), {
   ssr: false,
 });
 
+const SnowFall = dynamic(() => import("../component/christmas/SnowFall"), {
+  loading: () => null,
+  ssr: false,
+});
+
+const ChristmasWishPopup = dynamic(() => import("../component/christmas/ChristmasWishPopup"), {
+  loading: () => null,
+  ssr: false,
+});
+
 const Footer = dynamic(() => import("../component/footer/footer"), {
   loading: () => null,
 });
@@ -96,6 +106,9 @@ export default function ClientLayout({ children }) {
             />
           </>
         )}
+
+        {!isAdminPage && <SnowFall />}
+        {!isAdminPage && <ChristmasWishPopup />}
 
         {/* Main Application Content */}
         <main style={{ flex: 1 }}>

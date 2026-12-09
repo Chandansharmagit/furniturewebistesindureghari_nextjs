@@ -30,6 +30,7 @@ import { API_BASE_URL, buildApiUrl } from '../../config/api';
 import couponService from '../../services/couponService';
 import { fetchLoyaltyStatus, getLoyaltyStatusClass } from '../../utils/loyaltyStatus';
 import './Header.css';
+import '../christmas/christmas.css';
 
 const ACTIVE_COUPON_CACHE_KEY = 'sf_active_coupon_cache';
 const ACTIVE_COUPON_CACHE_TTL = 10 * 60 * 1000;
@@ -310,7 +311,52 @@ const Header = ({ isMobileMenuOpen = false, setIsMobileMenuOpen }) => {
 
           {/* Center: Logo Section */}
           <Link to="/" className="brand-logo" aria-label="Sindureghari Furniture home" onClick={() => setIsMobileMenuOpen(false)}>
-            <img src="/logo.png" alt="Sindureghari Furniture" className="brand-logo-mark" />
+            <span className="brand-logo-mark-wrap">
+              <img src="/logo.png" alt="Sindureghari Furniture" className="brand-logo-mark" />
+              <svg className="santa-cap" viewBox="0 0 80 64" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="capRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#e53935" />
+                    <stop offset="0.55" stopColor="#c62828" />
+                    <stop offset="1" stopColor="#8e1515" />
+                  </linearGradient>
+                  <radialGradient id="capFur" cx="0.5" cy="0.35" r="0.75">
+                    <stop offset="0" stopColor="#ffffff" />
+                    <stop offset="0.7" stopColor="#f4f1ec" />
+                    <stop offset="1" stopColor="#d9d3ca" />
+                  </radialGradient>
+                  <radialGradient id="capPom" cx="0.4" cy="0.35" r="0.7">
+                    <stop offset="0" stopColor="#ffffff" />
+                    <stop offset="1" stopColor="#d6d0c6" />
+                  </radialGradient>
+                  <filter id="capShadow" x="-20%" y="-20%" width="140%" height="150%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" floodColor="#2a0a0a" floodOpacity="0.35" />
+                  </filter>
+                </defs>
+                <g filter="url(#capShadow)">
+                  <path
+                    d="M10 46C12 24 26 9 46 8c9-.5 17 4 22 12 3 5 5 10 6 15-9-6-18-6-25 1-6 6-14 10-39 10z"
+                    fill="url(#capRed)"
+                  />
+                  <path d="M16 44c3-15 13-27 28-32-9 9-14 20-15 33z" fill="#7d1111" opacity="0.28" />
+                  <path d="M50 12c9 1 16 7 19 16-5-5-12-8-19-8z" fill="#ff7a73" opacity="0.35" />
+                  <path
+                    d="M5 46c0-5 4-8 9-7l50 10c5 1 8 5 6 9-2 4-7 5-11 4L12 55c-4-1-7-4-7-9z"
+                    fill="url(#capFur)"
+                    stroke="#cfc8bd"
+                    strokeWidth="0.6"
+                  />
+                  <g fill="#e2dcd2" opacity="0.8">
+                    <circle cx="16" cy="48" r="2.2" />
+                    <circle cx="28" cy="51" r="2.4" />
+                    <circle cx="41" cy="54" r="2.3" />
+                    <circle cx="54" cy="56" r="2.2" />
+                  </g>
+                  <circle cx="71" cy="36" r="8" fill="url(#capPom)" stroke="#cfc8bd" strokeWidth="0.6" />
+                  <circle cx="68.5" cy="33.5" r="2.4" fill="#ffffff" opacity="0.9" />
+                </g>
+              </svg>
+            </span>
             <div className="logo-wrapper">
               <span className="logo-text">
                 <span className="logo-brand-primary">Sindureghari</span>
