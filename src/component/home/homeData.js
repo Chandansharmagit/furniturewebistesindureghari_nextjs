@@ -62,17 +62,25 @@ function normalize(product) {
   };
 }
 
+const CLOUD_API_BASE = 'https://furnituresinduregharibackend.vercel.app';
+
 async function safeFetch(path) {
-  try {
-    const res = await fetch(`${API_BASE}${path}`, {
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+  const candidates = API_BASE.includes('localhost')
+    ? [`${API_BASE}${path}`, `${CLOUD_API_BASE}${path}`]
+    : [`${API_BASE}${path}`];
+
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.ok) return await res.json();
+    } catch {
+      // Try fallback API URL if local backend is offline
+    }
   }
+  return null;
 }
 
 /* ---------- main loader (one fetch, cached per request + 60s revalidate) ---------- */

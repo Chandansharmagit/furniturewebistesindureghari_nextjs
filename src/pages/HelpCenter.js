@@ -36,7 +36,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: 'Can I modify or cancel my order after placing it?',
-        a: 'Orders can be modified within 24 hours of confirmation — call us at +977-9867332731. Once production has begun (usually 24–48 hrs), dimensional changes cannot be applied, but fabric or accessory selections may still be updated. Cancellations accepted within 48 hours for a full refund.'
+        a: 'Orders can be modified within 24 hours of confirmation — call us at +977-9845427041. Once production has begun (usually 24–48 hrs), dimensional changes cannot be applied, but fabric or accessory selections may still be updated. Cancellations accepted within 48 hours for a full refund.'
       },
       {
         q: 'What is the typical production timeline?',
@@ -446,15 +446,15 @@ export default function HelpCenter() {
                       Can't find your answer? Our team responds in under 2 hours.
                     </p>
 
-                    <a href="https://wa.me/9779809000000?text=Hi%20Sindureghari%2C%20I%20need%20help..." className="hc-contact-channel" target="_blank" rel="noreferrer" style={{ marginBottom:12 }}>
+                    <a href="https://wa.me/9779845427041?text=Hi%20Sindureghari%2C%20I%20need%20help..." className="hc-contact-channel" target="_blank" rel="noreferrer" style={{ marginBottom:12 }}>
                       <div className="hc-channel-icon whatsapp"><FaWhatsapp size={22} color="#25D366" /></div>
                       <div className="hc-channel-text"><h4>WhatsApp Support</h4><p>Fastest · Avg 15 min reply</p></div>
                       <FiChevronRight className="hc-channel-arrow" />
                     </a>
 
-                    <a href="tel:+977055521234" className="hc-contact-channel">
+                    <a href="tel:+9779845427041" className="hc-contact-channel">
                       <div className="hc-channel-icon phone"><FiPhone size={20} color="#4285F4" /></div>
-                      <div className="hc-channel-text"><h4>Call: 9867332731</h4><p>Sun–Fri · 9AM–6PM</p></div>
+                      <div className="hc-channel-text"><h4>Call: 9845427041</h4><p>Sun–Fri · 9AM–6PM</p></div>
                       <FiChevronRight className="hc-channel-arrow" />
                     </a>
                   </div>
@@ -512,7 +512,7 @@ export default function HelpCenter() {
                     <div className="hc-tracker-error">
                       <FiAlertCircle size={18} style={{ marginRight:8, verticalAlign:'middle' }} />
                       <strong>Order not found.</strong> Double-check your Order ID (sent via SMS &amp; WhatsApp).
-                      If still missing, <a href="tel:+977055521234" style={{ color:'var(--hc-red)', fontWeight:600 }}>call us</a>.
+                      If still missing, <a href="tel:+9779845427041" style={{ color:'var(--hc-red)', fontWeight:600 }}>call us</a>.
                     </div>
                   ) : orderResult && (
                     <>
@@ -631,7 +631,7 @@ export default function HelpCenter() {
                     {ticketStatus === 'error' && (
                       <div className="hc-alert hc-alert-error">
                         <FiAlertCircle size={18} style={{ flexShrink:0, marginTop:1 }} />
-                        <div><strong>Submission queued.</strong> Please WhatsApp us at +977-9867332731 for immediate help.</div>
+                        <div><strong>Submission queued.</strong> Please WhatsApp us at +977-9845427041 for immediate help.</div>
                       </div>
                     )}
                   </form>
@@ -644,8 +644,8 @@ export default function HelpCenter() {
                   </p>
 
                   {[
-                    { href:'https://wa.me/9779809000000', Icon: FaWhatsapp, iconClass:'whatsapp', iconColor:'#25D366', title:'WhatsApp', sub:'+977-9867332731 · 24/7' },
-                    { href:'tel:+977055521234',           Icon: FiPhone,    iconClass:'phone',    iconColor:'#4285F4', title:'Phone Support',   sub:'9867332731 · Sun–Fri 9AM–6PM' },
+                    { href:'https://wa.me/9779845427041', Icon: FaWhatsapp, iconClass:'whatsapp', iconColor:'#25D366', title:'WhatsApp', sub:'+977-9845427041 · 24/7' },
+                    { href:'tel:+9779845427041',           Icon: FiPhone,    iconClass:'phone',    iconColor:'#4285F4', title:'Phone Support',   sub:'9845427041 · Sun–Fri 9AM–6PM' },
                     { href:'mailto:support@sinduregharifurniture.shop', Icon: FiMail, iconClass:'email', iconColor:'#EA4335', title:'Email Support', sub:'support@sinduregharifurniture.shop' },
                     { href:'/stores',                     Icon: FiMapPin,   iconClass:'store',    iconColor:'#D4AF37', title:'Visit Showroom',  sub:'Chandrapur, Rautahat · 9AM–7PM' }
                   ].map(ch => (

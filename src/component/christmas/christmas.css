@@ -32,8 +32,8 @@
 }
 
 .modern-navbar {
-  border-bottom: 2px solid transparent !important;
-  border-image: repeating-linear-gradient(90deg, #c62828 0 24px, #ffffff 24px 32px, #2e7d32 32px 56px, #ffffff 56px 64px) 1 !important;
+  border-bottom: none !important;
+  border-image: none !important;
 }
 
 .nav-offer-badge {

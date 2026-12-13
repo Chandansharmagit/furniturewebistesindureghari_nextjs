@@ -26,7 +26,7 @@ import { useCart } from '../../context/CartContext';
 import useFavorites from '../../hooks/useFavorites';
 // import useOrders from '../../hooks/useOrders';
 import { useAuth } from '../../context/AuthContext';
-import { API_BASE_URL, buildApiUrl } from '../../config/api';
+import { API_BASE_URL, buildApiUrl, fetchWithFallback } from '../../config/api';
 import couponService from '../../services/couponService';
 import { fetchLoyaltyStatus, getLoyaltyStatusClass } from '../../utils/loyaltyStatus';
 import './Header.css';
@@ -142,9 +142,7 @@ const Header = ({ isMobileMenuOpen = false, setIsMobileMenuOpen }) => {
       }
 
       try {
-        const response = await fetch(buildApiUrl(`/api/products/coupons/active?fresh=1&t=${Date.now()}`), {
-          cache: 'no-store',
-        });
+        const response = await fetchWithFallback('/api/products/coupons/active');
 
         if (response.ok) {
           const data = await response.json();

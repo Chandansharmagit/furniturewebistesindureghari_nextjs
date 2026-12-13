@@ -15,7 +15,10 @@ const nextConfig = {
     optimizePackageImports: [
       "lucide-react",
       "react-icons/fa",
+      "react-icons/fa6",
+      "react-icons/fi",
       "react-icons/md",
+      "react-icons/bs",
       "framer-motion",
       "react-chartjs-2",
     ],
@@ -55,7 +58,7 @@ const nextConfig = {
   /* ── Performance: React strict mode ── */
   reactStrictMode: true,
 
-  /* ── SEO: Custom Headers ── */
+  /* ── SEO & Caching: Custom Headers ── */
   async headers() {
     return [
       {
@@ -78,6 +81,16 @@ const nextConfig = {
       {
         // Cache static assets aggressively
         source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Cache public images aggressively
+        source: "/images/:path*",
         headers: [
           {
             key: "Cache-Control",
